@@ -2,7 +2,7 @@
 
 ![Estrela-Guia](marca/logo-estrela-guia.svg)
 
-Painel pessoal para encontrar e acompanhar oportunidades remuneradas: estágios, bolsas de pesquisa, summer jobs, pesquisa no exterior, congressos e revistas para publicação.
+Painel pessoal para encontrar e acompanhar oportunidades remuneradas/acadêmicas: estágios, bolsas de pesquisa, summer jobs, pesquisa no exterior, congressos e revistas para publicação.
 
 Back-end em **Python + Django**, front-end em **TypeScript**, mesmo visual e mesmas funções do painel original, e responsivo no celular.
 
