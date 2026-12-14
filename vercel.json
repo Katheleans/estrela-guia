@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "estrela_guia/wsgi.py": { "maxDuration": 30 }
+  }
+}

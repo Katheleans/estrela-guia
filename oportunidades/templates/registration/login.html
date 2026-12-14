@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Estrela-Guia</title>
+<meta name="theme-color" content="#2e1650">
+<link rel="icon" href="{% static 'oportunidades/img/icone-app.svg' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'oportunidades/css/estilo.css' %}">
+<style>
+.entrar{min-height:100vh;display:grid;place-items:center;padding:24px max(5vw,16px)}
+.entrar .next{width:min(100%,420px);display:grid;gap:14px}
+.entrar img{width:72px;height:72px;border-radius:18px}
+.entrar label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.entrar input{background:#fff;color:#22163a;border-color:#e0d5f2}
+.entrar .erro{color:#5a1a2c;background:#ffe0ec;border-radius:12px;padding:8px 12px;font-weight:700}
+</style>
+</head>
+<body class="sky entrar">
+<form method="post" class="next">
+  {% csrf_token %}
+  <img src="{% static 'oportunidades/img/icone-app.svg' %}" alt="">
+  <div><div class="k">Estrela-Guia</div><h2 style="margin:2px 0 0">Entre para ver suas vagas</h2></div>
+  {% if form.errors %}<p class="erro">Usuário ou senha incorretos.</p>{% endif %}
+  <label>Usuário<input name="username" autocomplete="username" required autofocus></label>
+  <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn" type="submit">Entrar</button>
+</form>
+</body>
+</html>

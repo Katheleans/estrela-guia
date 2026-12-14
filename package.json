@@ -1,0 +1,14 @@
+{
+  "name": "estrela-guia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end em TypeScript do painel Estrela-Guia",
+  "scripts": {
+    "build": "tsc -p frontend",
+    "watch": "tsc -p frontend --watch",
+    "check": "tsc -p frontend --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
