@@ -1,6 +1,6 @@
 # Estrela-Guia
 
-![Estrela-Guia](marca/logo-estrela-guia.svg)
+![Estrela-Guia](marca/logo-estrela-guia-readme.svg)
 
 Painel pessoal para encontrar e acompanhar oportunidades remuneradas/acadêmicas: estágios, bolsas de pesquisa, summer jobs, pesquisa no exterior, congressos e revistas para publicação.
 
@@ -14,7 +14,17 @@ Back-end em **Python + Django**, front-end em **TypeScript**, mesmo visual e mes
 - **Adicionar vaga:** formulário para incluir à mão uma vaga encontrada fora da busca.
 - **Excluir vaga:** tira do painel o que não interessa (e dá para restaurar pelo filtro "Excluídas por mim").
 - **Instalar como app:** no celular ou no computador, o navegador oferece instalar o painel (PWA).
-- **Regras:** só entram oportunidades remuneradas. Vagas em Petrolina (PE), Juazeiro (BA) ou 100% remotas têm prioridade, e as de outras cidades aparecem marcadas "Fora da região".
+- **Regras:** só entram oportunidades remuneradas. Cada pessoa escolhe a sua região: as vagas nessa região ou 100% remotas têm prioridade, e as de outras cidades aparecem marcadas "Fora da região". A região é definida pela variável `ESTRELA_REGIAO` (veja abaixo).
+
+## Escolher a sua região
+
+Defina as cidades na variável de ambiente `ESTRELA_REGIAO`, separadas por vírgula, no arquivo `.env` ou nas variáveis do Vercel:
+
+```
+ESTRELA_REGIAO=Recife (PE), Olinda (PE)
+```
+
+As vagas nessas cidades, ou 100% remotas, aparecem como "Na região", e as demais como "Fora da região". O texto da aba Perfil acompanha a escolha. Sem a variável, o padrão é Petrolina (PE) e Juazeiro (BA).
 
 ## Estrutura
 

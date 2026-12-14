@@ -25,7 +25,10 @@ const fmt = (s) => { const d = parse(s); return d ? d.toLocaleDateString('pt-BR'
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 const normLink = (u) => String(u || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const reg = (v) => v.regiao || (/petrolina|juazeiro/i.test(v.local || '') ? 'Na região' : /remoto/i.test((v.local || '') + ' ' + (v.modalidade || '')) ? 'Remoto' : (v.tipo === 'Revista' || v.tipo === 'Congresso') ? 'Publicação' : 'Fora da região');
+const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const REGIAO = (window.ESTRELA.regiao || []).map(semAcento).filter(Boolean);
+const naRegiao = (local) => { const l = semAcento(local || ''); return REGIAO.some(c => l.includes(c)); };
+const reg = (v) => v.regiao || (naRegiao(v.local) ? 'Na região' : /remoto/i.test((v.local || '') + ' ' + (v.modalidade || '')) ? 'Remoto' : (v.tipo === 'Revista' || v.tipo === 'Congresso') ? 'Publicação' : 'Fora da região');
 const regTag = (v) => { const r = reg(v); if (r === 'Na região' || r === 'Remoto')
     return ' <span class="near">' + r + '</span>'; if (r === 'Fora da região' && v.tipo === 'Estágio')
     return ' <span class="far">Fora da região: exige mudança</span>'; return ''; };

@@ -16,7 +16,7 @@ interface Vaga {
 }
 interface Busca { id: string; data: string; resumo: string }
 type Patch = Partial<Vaga>;
-interface Config { api: string; sw: string }
+interface Config { api: string; sw: string; regiao: string[] }
 interface BeforeInstallPromptEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 
 declare global { interface Window { ESTRELA: Config } }
@@ -42,7 +42,10 @@ const fmt = (s?: string | null): string => { const d = parse(s); return d ? d.to
 const slug = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 const normLink = (u?: string): string => String(u || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
 const uid = (): string => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const reg = (v: Vaga): string => v.regiao || (/petrolina|juazeiro/i.test(v.local || '') ? 'Na região' : /remoto/i.test((v.local || '') + ' ' + (v.modalidade || '')) ? 'Remoto' : (v.tipo === 'Revista' || v.tipo === 'Congresso') ? 'Publicação' : 'Fora da região');
+const semAcento = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const REGIAO = (window.ESTRELA.regiao || []).map(semAcento).filter(Boolean);
+const naRegiao = (local?: string): boolean => { const l = semAcento(local || ''); return REGIAO.some(c => l.includes(c)); };
+const reg = (v: Vaga): string => v.regiao || (naRegiao(v.local) ? 'Na região' : /remoto/i.test((v.local || '') + ' ' + (v.modalidade || '')) ? 'Remoto' : (v.tipo === 'Revista' || v.tipo === 'Congresso') ? 'Publicação' : 'Fora da região');
 const regTag = (v: Vaga): string => { const r = reg(v); if (r === 'Na região' || r === 'Remoto') return ' <span class="near">' + r + '</span>'; if (r === 'Fora da região' && v.tipo === 'Estágio') return ' <span class="far">Fora da região: exige mudança</span>'; return ''; };
 const FASES = ['Inscrita', 'Em análise', 'Prova ou teste', 'Entrevista', 'Aprovada', 'Não aprovada', 'Desisti'];
 const VIEWS = ['semana', 'todas', 'acompanhamento', 'adicionar', 'perfil'];

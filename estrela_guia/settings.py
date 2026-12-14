@@ -105,4 +105,8 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
+# Região escolhida pela pessoa usuária: cidades separadas por vírgula.
+# Vagas nessas cidades (ou 100% remotas) aparecem como "Na região"; as demais, "Fora da região".
+ESTRELA_REGIAO = [c.strip() for c in os.environ.get("ESTRELA_REGIAO", "Petrolina (PE), Juazeiro (BA)").split(",") if c.strip()]
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

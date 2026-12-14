@@ -1,4 +1,7 @@
 import json
+import re
+
+from django.conf import settings
 
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
@@ -34,7 +37,14 @@ def _ler_json(request):
 @login_required
 @ensure_csrf_cookie
 def index(request):
-    return render(request, "oportunidades/index.html")
+    regiao = settings.ESTRELA_REGIAO
+    texto = " e ".join([", ".join(regiao[:-1]), regiao[-1]]) if len(regiao) > 1 else "".join(regiao)
+    cidades = [re.sub(r"\s*\(.*?\)\s*", "", c).strip() for c in regiao]
+    return render(request, "oportunidades/index.html", {
+        "regiao_texto": texto,
+        "regiao_exemplo": regiao[0] if regiao else "",
+        "regiao_cidades": cidades,
+    })
 
 
 def api_raiz(request):

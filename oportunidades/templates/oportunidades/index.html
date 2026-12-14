@@ -72,7 +72,7 @@
     <label class="full">Link (https)<input name="link" type="url" placeholder="https://…"></label>
     <label>Prazo de inscrição<input name="prazo" type="date"></label>
     <label>Remuneração<input name="remuneracao" placeholder="Ex.: R$ 1.500 + transporte"></label>
-    <label>Local<input name="local" placeholder="Ex.: Petrolina (PE)"></label>
+    <label>Local<input name="local" placeholder="Ex.: {{ regiao_exemplo }}"></label>
     <label>Modalidade<select name="modalidade"><option>Presencial</option><option>Híbrido</option><option>Remoto</option><option>Fluxo contínuo</option></select></label>
     <label>Horário<input name="horario" placeholder="Ex.: 6 h por dia, manhãs"></label>
     <label>Datas do programa<input name="periodo" placeholder="Ex.: jan a fev de 2027"></label>
@@ -88,14 +88,15 @@
     <div><h4>Áreas</h4><ul><li>Manufatura aditiva e materiais (FDM, resina, pós-processamento químico, compósitos)</li><li>Metrologia computacional e visão 3D (nuvens de pontos, Open3D, CloudCompare)</li><li>Engenharia aeroespacial e sistemas orbitais</li><li>Saúde digital, automação e ciência de dados (Python, PySpark, SQL)</li></ul></div>
   </div></details>
   <details open><summary>Regras da busca</summary><div class="cols">
-    <div><h4>Onde</h4><ul><li>Estágio presencial ou híbrido em Petrolina (PE) e Juazeiro (BA)</li><li>Estágio 100% remoto em pesquisa, dados, CAD, desenvolvimento e áreas afins</li><li>Summer jobs e estágios de férias presenciais em qualquer lugar do Brasil ou do exterior</li><li>Estágios longos em outras cidades também entram, marcados "Fora da região: exige mudança"</li><li>Bolsas de pesquisa (CNPEM, CERN e similares) e pesquisa no exterior</li><li>Congressos e revistas para publicar</li></ul></div>
+    <div><h4>Onde</h4><ul><li>Estágio presencial ou híbrido em {{ regiao_texto }}</li><li>Estágio 100% remoto em pesquisa, dados, CAD, desenvolvimento e áreas afins</li><li>Summer jobs e estágios de férias presenciais em qualquer lugar do Brasil ou do exterior</li><li>Estágios longos em outras cidades também entram, marcados "Fora da região: exige mudança"</li><li>Bolsas de pesquisa (CNPEM, CERN e similares) e pesquisa no exterior</li><li>Congressos e revistas para publicar</li></ul></div>
     <div><h4>Regras</h4><ul><li>Fica de fora qualquer estágio ou atividade sem remuneração</li><li>Vaga já listada não volta como nova (mesmo id ou mesmo link)</li><li>Edições encerradas ficam no Radar, com a data prevista da próxima</li><li>O que não foi confirmado na fonte vem marcado "confirmar"</li></ul></div>
   </div></details>
   <details><summary>Histórico de buscas</summary><div id="hist" class="note" style="padding-bottom:14px">Carregando…</div></details>
 </section>
 <p class="note" id="status" role="status"></p>
 </div></main>
-<script>window.ESTRELA={api:"{% url 'api_raiz' %}",sw:"{% url 'service_worker' %}"};</script>
+{{ regiao_cidades|json_script:"estrela-regiao" }}
+<script>window.ESTRELA={api:"{% url 'api_raiz' %}",sw:"{% url 'service_worker' %}",regiao:JSON.parse(document.getElementById('estrela-regiao').textContent)};</script>
 <script type="module" src="{% static 'oportunidades/js/app.js' %}"></script>
 </body>
 </html>
